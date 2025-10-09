@@ -1,7 +1,6 @@
 import React from 'react';
 import type { CommandStep } from '../../schemas';
 import { ControlCard } from './ControlCard';
-// FIX: Corrected icon import path to point to the index file within the icons directory.
 import { MinusIcon, PlusIcon } from '../icons/index';
 
 interface VolumeControlProps {

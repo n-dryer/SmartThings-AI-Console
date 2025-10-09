@@ -4,7 +4,6 @@ import type { CommandStep } from '../schemas';
 import * as smartThings from '../services/smartThings';
 import { getDynamicControls } from '../services/dynamicControlService';
 import { CommandDiscoveryModal } from './CommandDiscoveryModal';
-// FIX: Corrected icon import path to point to the index file within the icons directory.
 import { CheckCircleIcon, XCircleIcon, LoaderIcon } from './icons/index';
 
 import { PowerControl } from './deviceControls/PowerControl';

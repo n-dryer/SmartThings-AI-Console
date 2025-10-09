@@ -123,7 +123,7 @@ export const SettingsPage: React.FC<{ onKeyUpdate: () => void }> = ({ onKeyUpdat
             <div className="bg-panel-navy p-6 rounded-lg shadow-lg mb-6">
                 <h3 className="text-lg font-semibold text-accent-blue mb-3">Gemini API Key</h3>
                 <p className="text-sm text-muted mb-4">
-                    Get your API key from Google AI Studio to enable AI features.
+                    Get your API key from the Google AI platform to enable AI features.
                 </p>
                 <div className="flex items-center space-x-2">
                     <input

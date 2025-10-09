@@ -1,5 +1,4 @@
 import type { Device } from '../../types';
-// FIX: Corrected import path for MOCK_DEVICES.
 import { MOCK_DEVICES } from '../../data/mockDevices';
 import { getHeaders, getCapabilityDefinition } from './api';
 import { isApiKeyConfigured } from '../apiKeyService';

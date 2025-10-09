@@ -1,5 +1,4 @@
 import React from 'react';
-// FIX: Corrected icon import path to point to the index file within the icons directory.
 import { SmartThingsIcon, SettingsIcon, ChevronLeftIcon, MenuIcon } from './icons/index';
 
 type View = 'main' | 'settings' | 'device-detail';

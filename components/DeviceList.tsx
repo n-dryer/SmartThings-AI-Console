@@ -1,6 +1,5 @@
 import React from 'react';
 import type { Device, DeviceWithStatus, SortKey, DeviceCategory } from '../types';
-// FIX: Corrected icon import path to point to the index file within the icons directory.
 import { TVIcon, LightIcon, SpeakerIcon, ThermostatIcon, OtherDeviceIcon, EyeIcon, EyeSlashIcon, ListBulletIcon } from './icons/index';
 
 interface DeviceListProps {

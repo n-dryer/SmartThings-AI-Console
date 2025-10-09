@@ -1,7 +1,6 @@
 import React from 'react';
 import type { CommandStep } from '../../schemas';
 import { ControlCard } from './ControlCard';
-// FIX: Corrected icon import path to point to the index file within the icons directory.
 import { RewindIcon, StopIcon, PlayIcon, PauseIcon, FastForwardIcon } from '../icons/index';
 
 interface MediaPlaybackControlProps {
