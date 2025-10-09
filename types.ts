@@ -54,7 +54,6 @@ export interface UIConfig {
 export interface DynamicControl {
   id: string;
   deviceId: string;
-  // Fix: Use CommandStep type to ensure 'component' is literal 'main'
   commands: CommandStep[];
   uiConfig: UIConfig;
   createdAt: number;
