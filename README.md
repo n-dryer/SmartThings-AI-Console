@@ -1,12 +1,38 @@
 <div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+<img width="1200" height="475" alt="SmartThings AI Console Banner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+
+# SmartThings AI Console
+
+[![npm version](https://img.shields.io/npm/v/smartthings-ai-console.svg)](https://www.npmjs.com/package/smartthings-ai-console)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](https://nodejs.org/)
+
+**Control your Samsung SmartThings devices with natural language using AI**
+
+A modern web console that transforms natural language commands into SmartThings device actions, powered by Google's Gemini API.
+
+[Features](#features) • [Installation](#installation) • [Usage](#usage) • [Configuration](#configuration) • [Architecture](#architecture) • [Contributing](#contributing)
+
 </div>
 
 # SmartThings AI Console
 
 A web-based console to generate commands for controlling Samsung SmartThings devices using natural language, powered by the Gemini API.
 
-View your app in AI Studio: https://ai.studio/apps/drive/1U7HjIqZv8-Mx93UhIma-z8mywSupuOZo
+```typescript
+export const config = {
+  gemini: {
+    model: 'gemini-2.5-flash',           // Gemini model to use
+    discoveryModel: 'gemini-2.5-flash',  // Model for device discovery
+    maxRetries: 3,                        // Number of retry attempts
+    timeoutMs: 30000,                     // Request timeout in milliseconds
+  },
+  capabilities: {
+    preFilterDevices: true,               // Filter devices based on command context
+    cacheSchemas: true,                   // Cache device capability schemas
+  }
+} as const;
+```
 
 ## Prerequisites
 
