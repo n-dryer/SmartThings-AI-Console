@@ -2,19 +2,90 @@
 <img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
 </div>
 
-# Run and deploy your AI Studio app
+# SmartThings AI Console
 
-This contains everything you need to run your app locally.
+A web-based console to generate commands for controlling Samsung SmartThings devices using natural language, powered by the Gemini API.
 
 View your app in AI Studio: https://ai.studio/apps/drive/1U7HjIqZv8-Mx93UhIma-z8mywSupuOZo
 
-## Run Locally
+## Prerequisites
 
-**Prerequisites:**  Node.js
+- Node.js (v16 or higher)
+- SmartThings Account with Personal Access Token (PAT)
+- Google Gemini API Key
 
+## Getting Started
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/n-dryer/SmartThings-AI-Console.git
+   cd SmartThings-AI-Console
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Configure Environment Variables**
+   - Copy `.env.example` to `.env.local`
+   - Set your `GEMINI_API_KEY` in `.env.local`
+   - SmartThings API keys are configured in the application settings (stored in browser localStorage)
+
+4. **Run the development server**
+   ```bash
+   npm run dev
+   ```
+
+5. **Build for production**
+   ```bash
+   npm run build
+   ```
+
+## Project Structure
+
+```
+SmartThings-AI-Console/
+├── src/                      # Source code
+│   ├── components/          # React components
+│   │   ├── deviceControls/ # Device-specific control components
+│   │   └── icons/          # Icon components
+│   ├── config/             # Configuration files
+│   ├── data/               # Mock data and tool definitions
+│   ├── hooks/              # Custom React hooks
+│   ├── services/           # API services and business logic
+│   │   └── smartThings/   # SmartThings-specific services
+│   ├── utils/              # Utility functions
+│   ├── App.tsx             # Main application component
+│   ├── index.tsx           # Application entry point
+│   ├── types.ts            # TypeScript type definitions
+│   ├── schemas.ts          # Validation schemas
+│   └── constants.ts        # Application constants
+├── index.html              # HTML entry point
+├── vite.config.ts          # Vite configuration
+├── tsconfig.json           # TypeScript configuration
+├── tailwind.config.js      # Tailwind CSS configuration
+├── package.json            # Project dependencies
+└── README.md              # Project documentation
+```
+
+## Features
+
+- Natural language control of SmartThings devices
+- Real-time device status monitoring
+- Device filtering and sorting
+- Simulated mode for testing without actual devices
+- Custom command discovery using AI
+- Support for multiple device types (TVs, lights, speakers, thermostats, etc.)
+
+## Configuration
+
+The application uses a configuration file at `src/config/config.ts` to control:
+- Gemini model selection
+- Retry logic
+- Capability filtering
+- Schema caching
+
+## Security Note
+
+API keys are stored in browser localStorage. This is not secure for production environments. Do not use this application on shared or untrusted computers.
