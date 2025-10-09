@@ -25,7 +25,6 @@ jobs:
             chore
             ci
           requireScope: false
-        continue-on-error: true
 
   size-label:
     name: PR Size Label
