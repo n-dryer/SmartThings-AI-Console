@@ -3,7 +3,7 @@
 
 # SmartThings AI Console
 
-[![Version](https://img.shields.io/badge/version-0.0.0-blue.svg)](https://github.com/n-dryer/SmartThings-AI-Console)
+[![npm version](https://img.shields.io/npm/v/smartthings-ai-console.svg)](https://www.npmjs.com/package/smartthings-ai-console)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](https://nodejs.org/)
 
