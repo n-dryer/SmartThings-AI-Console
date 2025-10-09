@@ -1,0 +1,5 @@
+{
+  "name": "SmartThings Device Control",
+  "description": "A web-based console to generate commands for controlling Samsung SmartThings devices using natural language, powered by the Gemini API.",
+  "requestFramePermissions": []
+}
