@@ -8,21 +8,18 @@ export const CommandStepSchema = z.object({
     z.string(),
     z.number(),
     z.boolean(),
-    // FIX: z.record requires a key type. Assuming string keys for JSON objects.
     z.record(z.string(), z.unknown())
   ]))
 });
 
 export const GeneratedToolCallSchema = z.object({
   name: z.string(),
-  // FIX: z.record requires a key type. Assuming string keys for JSON objects.
   args: z.record(z.string(), z.unknown())
 });
 
 export const FunctionCallsResponseSchema = z.object({
   functionCalls: z.array(z.object({
     name: z.string(),
-    // FIX: z.record requires a key type. Assuming string keys for JSON objects.
     args: z.record(z.string(), z.unknown())
   })).optional(),
 });

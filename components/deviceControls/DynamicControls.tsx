@@ -2,7 +2,6 @@ import React from 'react';
 import type { DynamicControl } from '../../types';
 import type { CommandStep } from '../../schemas';
 import { ControlCard } from './ControlCard';
-// FIX: Corrected icon import path to point to the index file within the icons directory.
 import { TrashIcon, WandSparklesIcon } from '../icons/index';
 import { deleteDynamicControl } from '../../services/dynamicControlService';
 

@@ -84,7 +84,6 @@ export const validateToolCallsBatch = (toolCalls: GeneratedToolCall[], devices: 
         if (result.success) {
             validated.push(result.data);
         } else {
-            // FIX: Use explicit check to help TypeScript narrow the type
             if (result.success === false) {
                 errors.push(result.error);
             }

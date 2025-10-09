@@ -1,5 +1,4 @@
 import React, { useState, KeyboardEvent } from 'react';
-// FIX: Corrected icon import path to point to the index file within the icons directory.
 import { SendIcon } from './icons/index';
 
 interface CommandInputProps {

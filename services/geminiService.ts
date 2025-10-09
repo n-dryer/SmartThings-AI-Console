@@ -1,8 +1,6 @@
-// FIX: Import FunctionCallingConfigMode to use the enum value
 import { GoogleGenAI, FunctionCallingConfigMode } from '@google/genai';
 import { getGeminiApiKey } from './apiKeyService';
 import { CommandStepSchema, GeneratedToolCallSchema } from '../schemas';
-// FIX: GeneratedToolCall type is exported from schemas.ts, not types.ts
 import type { GeneratedToolCall, CommandStep } from '../schemas';
 import type { Device, Result } from '../types';
 import { ApiError } from '../types';
