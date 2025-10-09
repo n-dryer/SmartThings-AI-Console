@@ -1,21 +1,3 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-
-# SmartThings AI Console
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Node.js Version](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen)](https://nodejs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue)](https://www.typescriptlang.org/)
-[![React](https://img.shields.io/badge/React-19.2-blue)](https://react.dev/)
-
-**Control your SmartThings devices with natural language using Google Gemini AI**
-
-[View in AI Studio](https://ai.studio/apps/drive/1U7HjIqZv8-Mx93UhIma-z8mywSupuOZo)
-
-</div>
-
----
-
 ## 📖 Overview
 
 SmartThings AI Console is an intelligent web application that bridges natural language commands with SmartThings device control. Using Google's Gemini AI, it interprets your requests and automatically generates the appropriate SmartThings API commands to control your smart home devices.
