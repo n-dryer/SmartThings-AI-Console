@@ -15,7 +15,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onToggl
     return (
         <header className="flex items-center justify-between p-4 bg-dark-navy shadow-md border-b border-panel-navy/50 z-20">
             <div className="flex items-center">
-                 <button 
+                 <button
                     onClick={onToggleSidebar}
                     className="p-2 mr-2 rounded-full md:hidden hover:bg-panel-navy transition-colors"
                     aria-label="Toggle device list"
@@ -27,15 +27,15 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, onToggl
             </div>
             <div>
                 {currentView === 'main' ? (
-                    <button 
-                        onClick={() => onNavigate('settings')} 
+                    <button
+                        onClick={() => onNavigate('settings')}
                         className="p-2 rounded-full hover:bg-panel-navy transition-colors"
                         aria-label="Open Settings"
                     >
                         <SettingsIcon className="w-6 h-6 text-muted hover:text-accent-blue" />
                     </button>
                 ) : (
-                    <button 
+                    <button
                         onClick={() => onNavigate('main')}
                         className="flex items-center px-3 py-2 rounded-md text-sm text-muted hover:bg-panel-navy hover:text-text-cream transition-colors"
                         aria-label="Back to Console"

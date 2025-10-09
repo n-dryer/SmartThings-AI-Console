@@ -15,25 +15,25 @@ interface DynamicControlsProps {
 }
 
 export const DynamicControls: React.FC<DynamicControlsProps> = ({ controls, executingCmd, onExecute, onDelete, onOpenDiscovery }) => {
-    
+
     const handleDelete = (controlId: string) => {
         deleteDynamicControl(controlId);
         onDelete();
     };
-    
+
     return (
         <ControlCard title="Custom Controls">
             <div className="space-y-2">
                  {controls.map(control => (
                     <div key={control.id} className="flex items-center space-x-2">
-                        <button 
+                        <button
                             onClick={() => onExecute(control.uiConfig.label, control.commands)}
                             disabled={!!executingCmd}
                             className="flex-grow text-left px-4 py-2 border border-purple-500/50 hover:bg-purple-500/10 disabled:opacity-50 text-purple-300 font-semibold rounded-md transition-colors"
                         >
                             {control.uiConfig.label}
                         </button>
-                        <button 
+                        <button
                             onClick={() => handleDelete(control.id)}
                             aria-label={`Delete ${control.uiConfig.label}`}
                             className="p-2 text-red-400/60 hover:text-red-400 hover:bg-red-500/10 rounded-full transition-colors"

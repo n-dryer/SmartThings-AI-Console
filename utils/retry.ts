@@ -19,27 +19,27 @@ export async function withRetry<T>(
   } = options;
 
   let lastError: unknown;
-  
+
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       return await fn();
     } catch (error) {
       lastError = error;
-      
+
       if (attempt === maxAttempts || !shouldRetry(error)) {
         throw error;
       }
-      
+
       const delay = Math.min(
         baseDelayMs * Math.pow(2, attempt - 1),
         maxDelayMs
       );
-      
+
       console.log(`Retry attempt ${attempt}/${maxAttempts} after ${delay}ms`);
       await new Promise(resolve => setTimeout(resolve, delay));
     }
   }
-  
+
   throw lastError;
 }
 
@@ -47,7 +47,7 @@ export function isRetryableError(error: unknown): boolean {
   if (error instanceof ApiError) {
     return error.retryable;
   }
-  
+
   const message = error instanceof Error ? error.message : String(error);
   return (
     message.includes('429') ||
@@ -61,9 +61,9 @@ export function normalizeError(error: unknown): ApiError {
   if (error instanceof ApiError) {
     return error;
   }
-  
+
   const message = error instanceof Error ? error.message : 'Unknown error';
-  
+
   if (message.includes('API key') || message.includes('401')) {
     return new ApiError(
       'Gemini API authentication failed',
@@ -71,7 +71,7 @@ export function normalizeError(error: unknown): ApiError {
       false
     );
   }
-  
+
   if (message.includes('429') || message.includes('quota')) {
     return new ApiError(
       'API rate limit exceeded',
@@ -79,7 +79,7 @@ export function normalizeError(error: unknown): ApiError {
       true
     );
   }
-  
+
   return new ApiError(
     `Gemini API error: ${message}`,
     'API_ERROR',

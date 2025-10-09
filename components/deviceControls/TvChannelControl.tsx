@@ -23,9 +23,9 @@ export const TvChannelControl: React.FC<TvChannelControlProps> = ({ status, onEx
                     disabled={!!executingCmd}
                     className="w-full bg-dark-navy text-text-cream border border-muted/30 rounded-md py-1.5 px-2 focus:outline-none focus:ring-1 focus:ring-accent-blue transition"
                 />
-                <button 
+                <button
                     disabled={!!executingCmd || !channel.trim()}
-                    onClick={() => onExecute(`Set Channel to ${channel}`, [{component: 'main', capability: 'tvChannel', command: 'setTvChannel', arguments: [channel]}] as CommandStep[])} 
+                    onClick={() => onExecute(`Set Channel to ${channel}`, [{component: 'main', capability: 'tvChannel', command: 'setTvChannel', arguments: [channel]}] as CommandStep[])}
                     className="px-4 py-1.5 border border-accent-blue/50 hover:bg-accent-blue/10 disabled:opacity-50 disabled:cursor-not-allowed text-accent-blue font-semibold rounded-md transition-colors"
                 >
                     Set

@@ -21,7 +21,7 @@ For ambiguous requests affecting multiple devices, return an array with all matc
 };
 
 export const getDiscoverySystemInstruction = (
-  device: Device, 
+  device: Device,
   schema: unknown
 ): string => {
   return `Map user intent to device commands using provided schema.

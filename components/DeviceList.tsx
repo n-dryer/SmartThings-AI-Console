@@ -45,13 +45,13 @@ const filterCategories: { key: DeviceCategory; label: string; icon: React.FC<{cl
 ];
 
 
-export const DeviceList: React.FC<DeviceListProps> = ({ 
-    devices, 
-    isLoading, 
-    onSelectDevice, 
-    onSortChange, 
-    currentSort, 
-    onFilterChange, 
+export const DeviceList: React.FC<DeviceListProps> = ({
+    devices,
+    isLoading,
+    onSelectDevice,
+    onSortChange,
+    currentSort,
+    onFilterChange,
     currentFilter,
     showHidden,
     onShowHiddenChange,
@@ -70,7 +70,7 @@ export const DeviceList: React.FC<DeviceListProps> = ({
     return (
         <>
             {isSidebarOpen && (
-                <div 
+                <div
                     className="fixed inset-0 bg-black/60 z-30 md:hidden"
                     onClick={closeSidebar}
                     aria-hidden="true"
@@ -88,8 +88,8 @@ export const DeviceList: React.FC<DeviceListProps> = ({
                                 title={label}
                                 aria-label={`Filter by ${label}`}
                                 className={`p-3 rounded-md transition-all duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-panel-navy focus:ring-accent-blue ${
-                                    currentFilter === key 
-                                    ? 'bg-accent-blue text-dark-navy shadow-lg scale-110' 
+                                    currentFilter === key
+                                    ? 'bg-accent-blue text-dark-navy shadow-lg scale-110'
                                     : 'bg-transparent hover:bg-dark-navy/50 text-muted hover:text-accent-blue'
                                 }`}
                             >

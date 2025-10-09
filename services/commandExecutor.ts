@@ -29,7 +29,7 @@ export const executeGeneratedCommand = async (command: GeneratedToolCall): Promi
                     execute(deviceId, 'main', 'switch', args.action as string),
                     `Okay, the TV has been turned ${args.action}.`
                 );
-            
+
             case 'change_tv_volume':
                 return handleExecution(
                     execute(deviceId, 'main', 'audioVolume', 'setVolume', [args.volume]),
@@ -41,19 +41,19 @@ export const executeGeneratedCommand = async (command: GeneratedToolCall): Promi
                     execute(deviceId, 'main', 'audioMute', args.mute ? 'mute' : 'unmute'),
                     `Okay, the TV has been ${args.mute ? 'muted' : 'unmuted'}.`
                 );
-            
+
             case 'change_tv_channel':
                 return handleExecution(
                     execute(deviceId, 'main', 'tvChannel', 'setTvChannel', [args.channel]),
                     `Okay, I've changed the TV channel to ${args.channel}.`
                 );
-            
+
             case 'change_tv_input':
                 return handleExecution(
                     execute(deviceId, 'main', 'mediaInputSource', 'setInputSource', [args.input_source]),
                     `Okay, switching the TV input to ${args.input_source}.`
                 );
-            
+
             case 'control_media_playback':
                  return handleExecution(
                     execute(deviceId, 'main', 'mediaPlayback', args.action as string),
@@ -83,7 +83,7 @@ export const executeGeneratedCommand = async (command: GeneratedToolCall): Promi
                     execute(deviceId, 'main', 'colorTemperature', 'setColorTemperature', [args.temperature]),
                     `Okay, the light temperature is now ${args.temperature}K.`
                 );
-            
+
             case 'set_thermostat_mode':
                 return handleExecution(
                     execute(deviceId, 'main', 'thermostatMode', 'setThermostatMode', [args.mode]),

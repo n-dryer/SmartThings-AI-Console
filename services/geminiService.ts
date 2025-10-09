@@ -1,8 +1,6 @@
-// FIX: Import FunctionCallingConfigMode to use the enum value
 import { GoogleGenAI, FunctionCallingConfigMode } from '@google/genai';
 import { getGeminiApiKey } from './apiKeyService';
 import { CommandStepSchema, GeneratedToolCallSchema } from '../schemas';
-// FIX: GeneratedToolCall type is exported from schemas.ts, not types.ts
 import type { GeneratedToolCall, CommandStep } from '../schemas';
 import type { Device, Result } from '../types';
 import { ApiError } from '../types';
@@ -15,21 +13,21 @@ import { getSystemInstruction, getDiscoverySystemInstruction } from './promptSer
 
 const filterDevicesByPrompt = (prompt: string, devices: Device[]): Device[] => {
   if (!config.capabilities.preFilterDevices) return devices;
-  
+
   const promptLower = prompt.toLowerCase();
-  
+
   if (promptLower.includes('light') || promptLower.includes('dim') || promptLower.includes('bright')) {
-    return devices.filter(d => 
+    return devices.filter(d =>
       d.capabilities.some(c => c.id.includes('switch') || c.id.includes('Level') || c.id.includes('color'))
     );
   }
-  
+
   if (promptLower.includes('volume') || promptLower.includes('tv') || promptLower.includes('sound') || promptLower.includes('channel') || promptLower.includes('input')) {
     return devices.filter(d =>
       d.capabilities.some(c => c.id.includes('audio') || c.id.includes('media') || c.id.includes('tv'))
     );
   }
-  
+
   return devices;
 };
 
@@ -53,7 +51,7 @@ export const generateSmartThingsCommand = async (prompt: string, devices: Device
                     tools: [{ functionDeclarations: SMARTTHINGS_TOOLS }],
                     systemInstruction: getSystemInstruction(relevantDevices),
                     toolConfig: {
-                        functionCallingConfig: { 
+                        functionCallingConfig: {
                             mode: FunctionCallingConfigMode.ANY,
                             allowedFunctionNames: SMARTTHINGS_TOOLS.map(t => t.name)
                         }
@@ -65,7 +63,7 @@ export const generateSmartThingsCommand = async (prompt: string, devices: Device
         );
 
         const functionCalls = response.functionCalls;
-        
+
         if (!functionCalls || functionCalls.length === 0) {
             // If there are no tool calls, there might be a text response.
             return { success: true, data: [], text: response.text };
@@ -100,30 +98,30 @@ export const generateSmartThingsCommand = async (prompt: string, devices: Device
 
 function extractJson(text: string): string | null {
   let cleaned = text.trim();
-  
+
   const fenceMatch = cleaned.match(/```(?:json)?\s*([\s\S]*?)\s*```/);
   if (fenceMatch && fenceMatch[1]) {
     cleaned = fenceMatch[1].trim();
   }
-  
+
   const arrayStart = cleaned.indexOf('[');
   const objectStart = cleaned.indexOf('{');
-  
+
   if (arrayStart === -1 && objectStart === -1) return null;
 
   const startIdx = arrayStart !== -1 && (objectStart === -1 || arrayStart < objectStart)
     ? arrayStart
     : objectStart;
-    
+
   if (startIdx === -1) return null;
-  
+
   const isArray = cleaned[startIdx] === '[';
-  const endIdx = isArray 
+  const endIdx = isArray
     ? cleaned.lastIndexOf(']')
     : cleaned.lastIndexOf('}');
-    
+
   if (endIdx === -1 || endIdx < startIdx) return null;
-  
+
   return cleaned.substring(startIdx, endIdx + 1);
 }
 
@@ -161,7 +159,7 @@ export const discoverCommand = async (prompt: string, device: Device): Promise<R
 
         const parsed = JSON.parse(jsonStr);
         const commands = Array.isArray(parsed) ? parsed : [parsed];
-        
+
         const validatedCommands: CommandStep[] = [];
         for (const cmd of commands) {
             const result = CommandStepSchema.safeParse(cmd);

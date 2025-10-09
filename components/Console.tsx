@@ -20,8 +20,8 @@ export const Console: React.FC<ConsoleProps> = ({ messages }) => {
                 <div key={index} className={`flex items-start mb-6 ${msg.sender === 'user' ? 'justify-end' : ''}`}>
                     {msg.sender === 'ai' && <AIIcon className="w-6 h-6 mr-3 text-accent-blue flex-shrink-0 mt-1" />}
                     <div className={`max-w-xl p-3 rounded-lg ${
-                        msg.sender === 'user' 
-                        ? 'bg-accent-blue text-dark-navy' 
+                        msg.sender === 'user'
+                        ? 'bg-accent-blue text-dark-navy'
                         : 'bg-dark-navy/40 text-text-cream'
                     }`}>
                         <p className="text-sm leading-relaxed whitespace-pre-wrap">{msg.text}</p>

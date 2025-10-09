@@ -39,7 +39,7 @@ export const useCommandProcessor = ({ devices, hiddenDeviceIds, setMessages, fet
                 isDone = true;
                 continue;
             }
-            
+
             const toolCalls = generationResult.data;
 
             if (!toolCalls || toolCalls.length === 0) {
@@ -87,17 +87,17 @@ export const useCommandProcessor = ({ devices, hiddenDeviceIds, setMessages, fet
                     didPerformAction = true;
                 }
             }
-            
+
             if (failedResults.length > 0) {
                 const failedMessages = failedResults.map(r => r.error.message);
                 summaryMessages.push(`Some commands failed: ${failedMessages.join(', ')}`);
             }
-            
+
             if (summaryMessages.length > 0) {
                 const summary = summaryMessages.join(' ');
                 setMessages(prev => [...prev, { sender: 'ai', text: summary.trim(), isCommand: true }]);
             }
-            
+
             if (didPerformAction) {
                 fetchDevices();
             }
@@ -109,7 +109,7 @@ export const useCommandProcessor = ({ devices, hiddenDeviceIds, setMessages, fet
                 isDone = true;
             }
         }
-        
+
         if (loopCount >= MAX_LOOPS) {
             setMessages(prev => [...prev, { sender: 'ai', text: "I seem to be stuck in a loop. Can you rephrase your request?", isCommand: false }]);
         }

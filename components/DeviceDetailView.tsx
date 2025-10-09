@@ -35,7 +35,7 @@ export const DeviceDetailView: React.FC<DeviceDetailViewProps> = ({ device }) =>
     const [isLoading, setIsLoading] = useState(true);
     const [feedback, setFeedback] = useState<Feedback>(null);
     const [executingCmd, setExecutingCmd] = useState<string | null>(null);
-    
+
     const [dynamicControls, setDynamicControls] = useState<DynamicControl[]>([]);
     const [isDiscoveryModalOpen, setDiscoveryModalOpen] = useState(false);
 
@@ -71,7 +71,7 @@ export const DeviceDetailView: React.FC<DeviceDetailViewProps> = ({ device }) =>
     const handleExecute = useCallback(async (commandName: string, commands: CommandStep[]) => {
         setExecutingCmd(commandName);
         setFeedback(null);
-        
+
         const result = await smartThings.executeCommands(device.id, commands);
 
         if (result.success) {
@@ -80,10 +80,10 @@ export const DeviceDetailView: React.FC<DeviceDetailViewProps> = ({ device }) =>
         } else if (result.success === false) {
             setFeedback({ type: 'error', message: result.error.message || 'Failed to execute command.' });
         }
-        
+
         setExecutingCmd(null);
     }, [device.id, fetchStatus]);
-    
+
     const debounceTimeoutRef = useRef<number | null>(null);
     const handleDebouncedExecute = useCallback((commandName: string, commands: CommandStep[]) => {
         if (debounceTimeoutRef.current) {
@@ -97,7 +97,7 @@ export const DeviceDetailView: React.FC<DeviceDetailViewProps> = ({ device }) =>
     const onDynamicControlChange = () => {
         loadDynamicControls();
     };
-    
+
     const handleControlSaved = () => {
         setDiscoveryModalOpen(false);
         loadDynamicControls();
@@ -148,7 +148,7 @@ export const DeviceDetailView: React.FC<DeviceDetailViewProps> = ({ device }) =>
             </div>
         );
     }
-    
+
     return (
         <div className="flex-1 p-4 sm:p-6 bg-dark-navy overflow-y-auto">
              {isDiscoveryModalOpen && (
@@ -170,9 +170,9 @@ export const DeviceDetailView: React.FC<DeviceDetailViewProps> = ({ device }) =>
                     </div>
                 )}
             </div>
-            
+
             {renderFeedback()}
-            
+
             {renderControls()}
 
         </div>

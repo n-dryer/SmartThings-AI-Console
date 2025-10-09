@@ -73,7 +73,7 @@ export const useDeviceManager = ({ isSimulated, initialValidationDone }: UseDevi
         setHiddenDeviceIds(newHiddenIds);
         saveHiddenDeviceIds([...newHiddenIds]);
     }, [hiddenDeviceIds]);
-    
+
     const visibleDevices = useMemo(() => {
         return devices.filter(device => {
             const isHidden = hiddenDeviceIds.has(device.id);

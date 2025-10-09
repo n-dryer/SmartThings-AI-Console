@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { 
-    getSmartThingsApiKey, 
-    setSmartThingsApiKey, 
-    getGeminiApiKey, 
+import {
+    getSmartThingsApiKey,
+    setSmartThingsApiKey,
+    getGeminiApiKey,
     setGeminiApiKey,
     clearAllApiKeys
 } from '../services/apiKeyService';
@@ -62,7 +62,7 @@ export const SettingsPage: React.FC<{ onKeyUpdate: () => void }> = ({ onKeyUpdat
             onKeyUpdate();
         }
     };
-    
+
     const handleConfirmClearKeys = () => {
         clearAllApiKeys();
         setConfirmModalOpen(false);
@@ -94,7 +94,7 @@ export const SettingsPage: React.FC<{ onKeyUpdate: () => void }> = ({ onKeyUpdat
                 <strong className="font-bold">Security Warning!</strong>
                 <span className="block sm:inline ml-2">Your API keys are stored in your browser's local storage. This is not secure for production environments. Do not use this application on a shared or untrusted computer.</span>
             </div>
-            
+
             <div className="bg-panel-navy p-6 rounded-lg shadow-lg mb-6">
                 <h3 className="text-lg font-semibold text-accent-blue mb-3">SmartThings API Key</h3>
                 <p className="text-sm text-muted mb-4">
@@ -146,8 +146,8 @@ export const SettingsPage: React.FC<{ onKeyUpdate: () => void }> = ({ onKeyUpdat
             </div>
 
             <div className="mt-8 flex justify-end">
-                <button 
-                    onClick={handleSave} 
+                <button
+                    onClick={handleSave}
                     className="px-6 py-2 bg-accent-blue hover:bg-opacity-80 text-dark-navy font-semibold rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                     disabled={stValidationStatus === 'validating' || geminiValidationStatus === 'validating'}
                 >
@@ -160,14 +160,14 @@ export const SettingsPage: React.FC<{ onKeyUpdate: () => void }> = ({ onKeyUpdat
                  <p className="text-sm text-muted mb-4">
                      This action will permanently remove your API keys from this browser's storage. You will need to re-enter them to connect to your devices.
                  </p>
-                 <button 
-                     onClick={() => setConfirmModalOpen(true)} 
+                 <button
+                     onClick={() => setConfirmModalOpen(true)}
                      className="px-4 py-2 bg-red-600/20 border border-red-500/50 hover:bg-red-600/40 text-red-300 font-semibold rounded-md transition-colors"
                  >
                      Clear Stored API Keys
                  </button>
             </div>
-            
+
             <ConfirmationModal
                 isOpen={isConfirmModalOpen}
                 onClose={() => setConfirmModalOpen(false)}

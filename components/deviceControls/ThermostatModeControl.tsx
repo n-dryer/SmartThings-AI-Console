@@ -13,10 +13,10 @@ export const ThermostatModeControl: React.FC<ThermostatModeControlProps> = ({ st
         <ControlCard title="Thermostat Mode">
             <div className="grid grid-cols-2 gap-2">
                {(['cool', 'heat', 'auto', 'off'] as const).map(mode => (
-                    <button 
+                    <button
                         key={mode}
-                        disabled={!!executingCmd} 
-                        onClick={() => onExecute(`Set Mode to ${mode}`, [{component: 'main', capability: 'thermostatMode', command: 'setThermostatMode', arguments: [mode]}] as CommandStep[])} 
+                        disabled={!!executingCmd}
+                        onClick={() => onExecute(`Set Mode to ${mode}`, [{component: 'main', capability: 'thermostatMode', command: 'setThermostatMode', arguments: [mode]}] as CommandStep[])}
                         className="w-full border border-sky-500/50 hover:bg-sky-500/10 disabled:opacity-50 text-sky-400 font-semibold py-2 px-4 rounded-md transition-colors capitalize">
                         {mode}
                     </button>

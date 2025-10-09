@@ -30,7 +30,7 @@ export const executeCommands = async (deviceId: string, commands: CommandStep[])
             const errorText = await response.text();
             throw new ApiError(errorText || `Request failed with status ${response.status}`, 'EXECUTION_FAILED');
         }
-        
+
         const responseData = await response.json();
         const failedCommand = responseData.results?.find((r: any) => r.status === 'FAILED');
         if (failedCommand) {

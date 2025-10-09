@@ -9,9 +9,9 @@ interface ColorControlProps {
 }
 
 export const ColorControl: React.FC<ColorControlProps> = ({ status, onDebouncedExecute, executingCmd }) => {
-    const [colorState, setColorState] = useState({ 
-        hue: status?.colorControl?.hue?.value || 0, 
-        saturation: status?.colorControl?.saturation?.value || 0 
+    const [colorState, setColorState] = useState({
+        hue: status?.colorControl?.hue?.value || 0,
+        saturation: status?.colorControl?.saturation?.value || 0
     });
 
     useEffect(() => {
@@ -58,7 +58,7 @@ export const ColorControl: React.FC<ColorControlProps> = ({ status, onDebouncedE
                 />
             </div>
             <p className="text-sm text-muted">
-                Current: 
+                Current:
                 Hue <span className="font-bold text-text-cream">{status?.colorControl?.hue?.value ?? 'N/A'}</span>,
                 Sat <span className="font-bold text-text-cream">{status?.colorControl?.saturation?.value ?? 'N/A'}</span>
             </p>

@@ -1,6 +1,6 @@
 import type { CommandStep } from './schemas';
 
-export type Result<T, E = Error> = 
+export type Result<T, E = Error> =
   | { success: true; data: T }
   | { success: false; error: E };
 
@@ -54,12 +54,11 @@ export interface UIConfig {
 export interface DynamicControl {
   id: string;
   deviceId: string;
-  // Fix: Use CommandStep type to ensure 'component' is literal 'main'
   commands: CommandStep[];
   uiConfig: UIConfig;
   createdAt: number;
 }
 
-export type CommandExecutorResult = 
+export type CommandExecutorResult =
     | { type: 'message', message: string }
     | { type: 'device_list', devices: Device[] };

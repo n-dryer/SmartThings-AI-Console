@@ -31,7 +31,7 @@ const App: React.FC = () => {
 
             if (stKey && geminiKey && !geminiKey.includes('REPLACE_WITH')) {
                 setMessages([{ sender: 'ai', text: 'Validating API keys...', isCommand: false }]);
-                
+
                 const [isStValid, isGeminiValid] = await Promise.all([
                     validateSmartThingsApiKey(stKey),
                     validateGeminiApiKey(geminiKey)
@@ -76,18 +76,18 @@ const App: React.FC = () => {
     } = useCommandProcessor({ devices, hiddenDeviceIds, setMessages, fetchDevices });
 
     const handleKeyUpdate = () => { window.location.reload(); };
-    
-    const handleSelectDevice = (device: Device) => { 
-        setSelectedDevice(device); 
+
+    const handleSelectDevice = (device: Device) => {
+        setSelectedDevice(device);
         setView('device-detail');
         setIsSidebarOpen(false);
     };
-    
+
     const handleNavigate = (newView: 'main' | 'settings') => {
         setView(newView);
         setSelectedDevice(null);
     };
-    
+
     const renderMainView = () => {
         switch(view) {
             case 'settings':
@@ -119,9 +119,9 @@ const App: React.FC = () => {
                 </div>
             )}
             <div className="flex flex-1 overflow-hidden">
-                <DeviceList 
-                    devices={filteredAndSortedDevices} 
-                    isLoading={devicesLoading} 
+                <DeviceList
+                    devices={filteredAndSortedDevices}
+                    isLoading={devicesLoading}
                     onSelectDevice={handleSelectDevice}
                     onSortChange={setSortBy}
                     currentSort={sortBy}

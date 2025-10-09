@@ -26,7 +26,7 @@ export const CommandDiscoveryModal: React.FC<CommandDiscoveryModalProps> = ({ de
         if (!userInput.trim()) return;
         setStage('generating');
         setErrorMessage('');
-        
+
         const result = await discoverCommand(userInput, device);
 
         if (result.success) {
@@ -48,9 +48,9 @@ export const CommandDiscoveryModal: React.FC<CommandDiscoveryModalProps> = ({ de
         if (!generatedCommands) return;
         setStage('testing');
         setErrorMessage('');
-        
+
         const result = await executeCommands(device.id, generatedCommands);
-        
+
         if (result.success) {
             setStage('save');
         } else if (result.success === false) {
@@ -101,7 +101,7 @@ export const CommandDiscoveryModal: React.FC<CommandDiscoveryModalProps> = ({ de
                         </div>
                     </div>
                 );
-            
+
             case 'save':
                  return (
                     <div>

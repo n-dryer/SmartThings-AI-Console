@@ -13,12 +13,12 @@ const mapDeviceType = (stDevice: any): Device['type'] => {
     if (label.includes('light') || label.includes('lamp')) return 'light';
     if (label.includes('speaker') || label.includes('soundbar')) return 'speaker';
     if (label.includes('thermostat')) return 'thermostat';
-    
+
     if (stDevice.ocf?.ocfDeviceType === 'oic.d.tv') return 'tv';
     if (stDevice.components[0]?.categories[0]?.name === 'Light') return 'light';
     if (stDevice.components[0]?.categories[0]?.name === 'Speaker') return 'speaker';
     if (stDevice.components[0]?.categories[0]?.name === 'Thermostat') return 'thermostat';
-    
+
     return 'other';
 }
 
@@ -57,7 +57,7 @@ const formatDeviceStatus = (rawStatus: any): string => {
         }
         return status;
     }
-    
+
     if (main.switch?.switch?.value) {
         const power = main.switch.switch.value;
         let status = `Power: ${power.charAt(0).toUpperCase() + power.slice(1)}`;
