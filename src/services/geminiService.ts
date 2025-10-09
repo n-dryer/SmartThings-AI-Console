@@ -7,7 +7,7 @@ import type { GeneratedToolCall, CommandStep } from '../schemas';
 import type { Device, Result } from '../types';
 import { ApiError } from '../types';
 import { withRetry, isRetryableError, normalizeError } from '../utils/retry';
-import { config } from '../config';
+import { config } from '../../config/config';
 import { getDeviceCommandSchema } from './smartThings';
 import { SMARTTHINGS_TOOLS } from '../data/smartthingsTools';
 import { getSystemInstruction, getDiscoverySystemInstruction } from './promptService';
