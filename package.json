@@ -1,12 +1,41 @@
 {
-  "name": "smartthings-device-control",
+  "name": "smartthings-ai-console",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "An AI-powered console for controlling SmartThings devices using natural language commands powered by Google Gemini",
   "type": "module",
+  "author": {
+    "name": "n-dryer",
+    "url": "https://github.com/n-dryer"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/n-dryer/SmartThings-AI-Console.git"
+  },
+  "bugs": {
+    "url": "https://github.com/n-dryer/SmartThings-AI-Console/issues"
+  },
+  "homepage": "https://github.com/n-dryer/SmartThings-AI-Console#readme",
+  "keywords": [
+    "smartthings",
+    "ai",
+    "gemini",
+    "home-automation",
+    "smart-home",
+    "iot",
+    "natural-language",
+    "device-control",
+    "react",
+    "typescript",
+    "vite"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint . --ext .js,.jsx,.ts,.tsx"
   },
   "dependencies": {
     "react-dom": "^19.2.0",

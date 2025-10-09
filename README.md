@@ -1,6 +1,4 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+## 📖 Overview
 
 # SmartThings AI Console
 
@@ -15,7 +13,10 @@ AI-powered console for controlling SmartThings devices using natural language wi
 
 This application enables natural language control of Samsung SmartThings devices through an intuitive web interface powered by Google's Gemini AI. Control your lights, TVs, thermostats, and more using conversational commands.
 
-View your app in AI Studio: https://ai.studio/apps/drive/1U7HjIqZv8-Mx93UhIma-z8mywSupuOZo
+- **Conversational Control**: Control devices using natural language like "Turn on the living room lights" or "Set the TV to movie mode"
+- **Multi-Device Commands**: Execute complex scenarios affecting multiple devices simultaneously
+- **Device Discovery**: Explore device capabilities and create custom control buttons
+- **Smart Home Automation**: Quickly test and validate SmartThings commands before integrating them into automations
 
 ## ✨ Features
 
