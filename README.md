@@ -1,6 +1,155 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+## 📖 Overview
+
+SmartThings AI Console is an intelligent web application that bridges natural language commands with SmartThings device control. Using Google's Gemini AI, it interprets your requests and automatically generates the appropriate SmartThings API commands to control your smart home devices.
+
+### Use Cases
+
+- **Conversational Control**: Control devices using natural language like "Turn on the living room lights" or "Set the TV to movie mode"
+- **Multi-Device Commands**: Execute complex scenarios affecting multiple devices simultaneously
+- **Device Discovery**: Explore device capabilities and create custom control buttons
+- **Smart Home Automation**: Quickly test and validate SmartThings commands before integrating them into automations
+
+---
+
+## ✨ Features
+
+- **🤖 AI-Powered Command Generation**: Natural language processing using Google Gemini to translate requests into SmartThings API commands
+- **🏠 Real-Time Device Management**: View and control all your SmartThings devices in one interface
+- **🔍 Device Discovery**: Explore device capabilities and generate custom commands interactively
+- **💾 Custom Control Buttons**: Save frequently used commands as reusable buttons
+- **🎨 Modern UI**: Clean, responsive interface with dark theme optimized for readability
+- **🔒 Local Storage**: API keys stored securely in browser local storage (for development use)
+- **🧪 Simulation Mode**: Test the interface without connecting to real devices
+- **📱 Device Categorization**: Organize devices by type (TV, lights, speakers, thermostats, etc.)
+- **👁️ Device Visibility Control**: Hide/show devices to reduce clutter
+- **🔄 Automatic Validation**: Real-time validation of API keys and device connectivity
+
+---
+
+## 📋 Prerequisites
+
+Before you begin, ensure you have the following:
+
+- **Node.js** (version 18.0.0 or higher)
+- **npm** (version 8.0.0 or higher) or **yarn**
+- **SmartThings Account** with devices set up
+- **SmartThings Personal Access Token** (PAT)
+- **Google Gemini API Key**
+
+---
+
+## 🚀 Installation and Setup
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/n-dryer/SmartThings-AI-Console.git
+cd SmartThings-AI-Console
+```
+
+### Step 2: Install Dependencies
+
+```bash
+npm install
+```
+
+Or using yarn:
+
+```bash
+yarn install
+```
+
+### Step 3: Obtain API Keys
+
+#### SmartThings Personal Access Token (PAT)
+
+1. Go to [SmartThings Personal Access Tokens](https://account.smartthings.com/tokens)
+2. Log in with your SmartThings account
+3. Click **"Generate new token"**
+4. Provide a name for the token (e.g., "AI Console")
+5. Select the following scopes:
+   - `r:devices:*` (Read devices)
+   - `x:devices:*` (Execute commands on devices)
+   - `r:locations:*` (Read locations)
+6. Click **"Generate token"**
+7. **Important**: Copy the token immediately - you won't be able to see it again!
+
+#### Google Gemini API Key
+
+1. Go to [Google AI Studio](https://aistudio.google.com/app/apikey)
+2. Sign in with your Google account
+3. Click **"Create API Key"**
+4. Copy the generated API key
+
+### Step 4: Configure the Application
+
+The application uses **browser local storage** to store API keys. You'll configure these through the application's Settings page after launching it.
+
+**Optional**: Modify `config.ts` to customize AI behavior:
+
+```typescript
+export const config = {
+  gemini: {
+    model: 'gemini-2.5-flash',          // AI model to use
+    discoveryModel: 'gemini-2.5-flash', // Model for command discovery
+    maxRetries: 3,                       // Retry attempts on failure
+    timeoutMs: 30000,                    // Request timeout
+  },
+  capabilities: {
+    preFilterDevices: true,              // Filter devices by command context
+    cacheSchemas: true,                  // Cache device capability schemas
+  }
+}
+```
+
+### Step 5: Run the Application
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+The application will start at `http://localhost:3000`.
+
+### Step 6: Configure API Keys in the UI
+
+1. Open the application in your browser
+2. You'll see a **"SIMULATION MODE"** banner - this is normal on first launch
+3. Click the **Settings** icon in the header
+4. Enter your **SmartThings PAT** and click **"Validate & Save"**
+5. Enter your **Gemini API Key** and click **"Validate & Save"**
+6. Once both keys are validated, the app will reload and connect to your devices
+
+---
+
+## 💡 Usage
+
+### Basic Commands
+
+Once configured, try these natural language commands:
+
+- **"Turn on the living room lights"**
+- **"Set bedroom light to 50%"**
+- **"Turn off all lights"**
+- **"Increase the thermostat by 2 degrees"**
+- **"Play music on the kitchen speaker"**
+
+### Device Management
+
+1. **View Devices**: The left sidebar lists all your SmartThings devices
+2. **Filter Devices**: Use the category filter to show only specific device types
+3. **Sort Devices**: Sort by name, status, or type
+4. **Hide Devices**: Right-click devices to hide them from the main view
+
+### Creating Custom Control Buttons
+
+1. Select a device from the sidebar
+2. Click on the device to open the detail view
+3. Click **"Discover New Command"**
+4. Enter a natural language description of what you want the button to do
+5. The AI will generate the command - review and test it
+6. If successful, save it with a custom label for quick access
 
 # SmartThings-AI-Console
 
