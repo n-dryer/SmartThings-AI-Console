@@ -1,0 +1,20 @@
+title: SmartThings AI Console
+description: AI-powered console for controlling SmartThings devices using natural language with Google Gemini
+theme: jekyll-theme-cayman
+show_downloads: false
+
+# GitHub Pages configuration
+repository: n-dryer/SmartThings-AI-Console
+
+# Navigation
+navigation:
+  - title: Home
+    url: /
+  - title: Installation
+    url: /installation
+  - title: Configuration
+    url: /configuration
+  - title: Usage
+    url: /usage
+  - title: Troubleshooting
+    url: /troubleshooting
